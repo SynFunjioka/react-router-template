@@ -110,10 +110,14 @@ const DashboardLayoutInner = React.forwardRef<HTMLDivElement, DashboardLayoutPro
   ) => {
     const { sidebarCollapsed, setSidebarCollapsed, drawerOpen, setDrawerOpen } = useLayout();
 
-    // Initialize sidebar collapsed state
+    // Initialize sidebar collapsed state only once on mount if explicitly provided
+    const hasInitialized = React.useRef(false);
     React.useEffect(() => {
-      setSidebarCollapsed(initialSidebarCollapsed);
-    }, [initialSidebarCollapsed, setSidebarCollapsed]);
+      if (!hasInitialized.current && initialSidebarCollapsed !== false) {
+        setSidebarCollapsed(initialSidebarCollapsed);
+        hasInitialized.current = true;
+      }
+    }, []);
 
     // Get content padding classes
     const getContentPaddingClass = () => {
@@ -143,7 +147,7 @@ const DashboardLayoutInner = React.forwardRef<HTMLDivElement, DashboardLayoutPro
         )}
       >
         {/* Sidebar - Desktop only (md+) */}
-        <aside className="hidden md:block md:row-span-2">
+        <aside className="hidden md:flex md:row-span-2">
           <Sidebar
             variant={sidebarVariant}
             collapsed={sidebarCollapsed}
@@ -168,6 +172,8 @@ const DashboardLayoutInner = React.forwardRef<HTMLDivElement, DashboardLayoutPro
           breadcrumbs={breadcrumbs}
           rightContent={slots.headerRight}
           onMenuClick={() => setDrawerOpen(true)}
+          sidebarCollapsed={sidebarCollapsed}
+          onSidebarToggle={() => setSidebarCollapsed(!sidebarCollapsed)}
           className="md:col-start-2"
         />
 

@@ -5,6 +5,7 @@ import cls from "~/lib/cls";
 import { ANIMATION_DURATION, ANIMATION_EASING } from "~/lib/constants";
 import { SidebarNavItem } from "~/components/ui/sidebar-nav-item";
 import { SidebarSection } from "~/components/ui/sidebar-section";
+import { LuBuilding } from "react-icons/lu";
 
 /**
  * Navigation item configuration for the Sidebar.
@@ -123,17 +124,18 @@ const Sidebar = React.forwardRef<HTMLDivElement, SidebarProps>(
     const handleToggle = React.useCallback(() => {
       const newCollapsed = !collapsed;
       
-      // Update internal state
-      setInternalCollapsed(newCollapsed);
-      
-      // Persist to localStorage
-      if (typeof window !== "undefined") {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(newCollapsed));
+      // If controlled, only call the external handler
+      if (controlledCollapsed !== undefined) {
+        onCollapsedChange?.(newCollapsed);
+      } else {
+        // If uncontrolled, update internal state and localStorage
+        setInternalCollapsed(newCollapsed);
+        if (typeof window !== "undefined") {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(newCollapsed));
+        }
+        onCollapsedChange?.(newCollapsed);
       }
-      
-      // Call external handler if provided
-      onCollapsedChange?.(newCollapsed);
-    }, [collapsed, onCollapsedChange]);
+    }, [collapsed, controlledCollapsed, onCollapsedChange]);
 
     // Sync localStorage when controlled collapsed changes
     React.useEffect(() => {
@@ -162,6 +164,7 @@ const Sidebar = React.forwardRef<HTMLDivElement, SidebarProps>(
                   href={child.href}
                   icon={child.icon}
                   badge={child.badge}
+                  collapsed={collapsed}
                 />
               ))}
             </SidebarSection>
@@ -175,6 +178,7 @@ const Sidebar = React.forwardRef<HTMLDivElement, SidebarProps>(
             href={item.href}
             icon={item.icon}
             badge={item.badge}
+            collapsed={collapsed}
           />
         );
       });
@@ -197,6 +201,30 @@ const Sidebar = React.forwardRef<HTMLDivElement, SidebarProps>(
         }}
         {...props}
       >
+        {/* Header */}
+        <div className="p-4 border-b flex items-center justify-center">
+          <motion.div
+            initial={false}
+            animate={{
+              opacity: collapsed ? 0 : 1,
+              width: collapsed ? 0 : "auto",
+            }}
+            transition={{
+              duration: ANIMATION_DURATION.normal / 1000,
+              ease: ANIMATION_EASING.default,
+            }}
+            className="overflow-hidden"
+          >
+            <h1 className="text-primary font-bold flex items-end gap-2 whitespace-nowrap">
+              <LuBuilding size={32} />
+              Sistema name
+            </h1>
+          </motion.div>
+          
+          {collapsed && (
+            <LuBuilding size={32} className="text-primary" />
+          )}
+        </div>
         {/* Navigation content */}
         <div className="flex-1 overflow-y-auto overflow-x-hidden p-4">
           <motion.div
@@ -231,38 +259,6 @@ const Sidebar = React.forwardRef<HTMLDivElement, SidebarProps>(
             </motion.div>
           </div>
         )}
-
-        {/* Collapse toggle button */}
-        <div className="border-t border-border p-2">
-          <button
-            type="button"
-            onClick={handleToggle}
-            className={cls(
-              "flex w-full items-center justify-center rounded-md p-2 text-sm font-medium transition-colors",
-              "hover:bg-accent hover:text-accent-foreground",
-              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            )}
-            aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className={cls(
-                "transition-transform",
-                collapsed ? "rotate-180" : ""
-              )}
-            >
-              <polyline points="15 18 9 12 15 6" />
-            </svg>
-          </button>
-        </div>
       </motion.div>
     );
   }

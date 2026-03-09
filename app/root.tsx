@@ -8,7 +8,8 @@ import {
 } from "react-router";
 
 import type { Route } from "./+types/root";
-import { ThemeProvider } from "~/lib/theme-context";
+import { ThemeProvider } from "./lib/theme-context";
+import { AuthProvider } from "./lib/auth";
 import "./styles/app.css";
 
 export const links: Route.LinksFunction = () => [
@@ -35,7 +36,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
       </head>
       <body>
         <ThemeProvider>
-          {children}
+          <AuthProvider>
+            {children}
+          </AuthProvider>
         </ThemeProvider>
         <ScrollRestoration />
         <Scripts />

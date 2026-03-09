@@ -62,6 +62,16 @@ export interface TopbarProps extends VariantProps<typeof topbarVariants> {
   onMenuClick?: () => void;
   
   /**
+   * Whether the sidebar is collapsed (desktop only).
+   */
+  sidebarCollapsed?: boolean;
+  
+  /**
+   * Callback when sidebar collapse toggle is clicked (desktop only).
+   */
+  onSidebarToggle?: () => void;
+  
+  /**
    * Additional CSS classes.
    */
   className?: string;
@@ -140,6 +150,8 @@ const Topbar = React.forwardRef<HTMLElement, TopbarProps>(
       breadcrumbs = [],
       rightContent,
       onMenuClick,
+      sidebarCollapsed,
+      onSidebarToggle,
       className,
       ...props
     },
@@ -154,7 +166,7 @@ const Topbar = React.forwardRef<HTMLElement, TopbarProps>(
         {...props}
       >
         <div className="flex h-full items-center justify-between px-4 md:px-6">
-          {/* Left section: Mobile menu button + Breadcrumbs */}
+          {/* Left section: Mobile menu button + Desktop sidebar toggle + Breadcrumbs */}
           <div className="flex items-center gap-4">
             {/* Mobile menu button - only visible on mobile */}
             {onMenuClick && (
@@ -169,6 +181,23 @@ const Topbar = React.forwardRef<HTMLElement, TopbarProps>(
                   "md:hidden"
                 )}
                 aria-label="Open navigation menu"
+              >
+                <MenuIcon />
+              </button>
+            )}
+
+            {/* Desktop sidebar toggle - only visible on desktop */}
+            {onSidebarToggle && (
+              <button
+                type="button"
+                onClick={onSidebarToggle}
+                className={cls(
+                  "hidden md:inline-flex items-center justify-center rounded-md p-2",
+                  "text-foreground transition-colors",
+                  "hover:bg-accent hover:text-accent-foreground",
+                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                )}
+                aria-label={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
               >
                 <MenuIcon />
               </button>

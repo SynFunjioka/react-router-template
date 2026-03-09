@@ -9,10 +9,11 @@ export interface SidebarNavItemProps {
   icon?: React.ComponentType<{ className?: string }>;
   badge?: string | number;
   active?: boolean;
+  collapsed?: boolean;
 }
 
 const SidebarNavItem = React.forwardRef<HTMLAnchorElement, SidebarNavItemProps>(
-  ({ label, href, icon: Icon, badge, active, ...props }, ref) => {
+  ({ label, href, icon: Icon, badge, active, collapsed, ...props }, ref) => {
     return (
       <NavLink
         ref={ref}
@@ -24,17 +25,23 @@ const SidebarNavItem = React.forwardRef<HTMLAnchorElement, SidebarNavItemProps>(
             "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
             (isActive || active)
               ? "bg-accent text-accent-foreground"
-              : "text-muted-foreground"
+              : "text-muted-foreground",
+            collapsed && "justify-center"
           )
         }
+        title={collapsed ? label : undefined}
         {...props}
       >
         {Icon && <Icon className="h-5 w-5 shrink-0" />}
-        <span className="flex-1">{label}</span>
-        {badge !== undefined && (
-          <Badge variant="secondary" className="ml-auto">
-            {badge}
-          </Badge>
+        {!collapsed && (
+          <>
+            <span className="flex-1">{label}</span>
+            {badge !== undefined && (
+              <Badge variant="secondary" className="ml-auto">
+                {badge}
+              </Badge>
+            )}
+          </>
         )}
       </NavLink>
     );
