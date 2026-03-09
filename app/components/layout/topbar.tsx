@@ -2,6 +2,7 @@ import * as React from "react";
 import { Link } from "react-router";
 import { cva, type VariantProps } from "class-variance-authority";
 import cls from "~/lib/cls";
+import { LuMenu } from "react-icons/lu";
 
 /**
  * Breadcrumb item configuration for the Topbar.
@@ -76,25 +77,6 @@ export interface TopbarProps extends VariantProps<typeof topbarVariants> {
    */
   className?: string;
 }
-
-const MenuIcon = ({ className }: { className?: string }) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    className={className}
-  >
-    <line x1="4" y1="12" x2="20" y2="12" />
-    <line x1="4" y1="6" x2="20" y2="6" />
-    <line x1="4" y1="18" x2="20" y2="18" />
-  </svg>
-);
 
 const ChevronRightIcon = ({ className }: { className?: string }) => (
   <svg
@@ -182,7 +164,7 @@ const Topbar = React.forwardRef<HTMLElement, TopbarProps>(
                 )}
                 aria-label="Open navigation menu"
               >
-                <MenuIcon />
+                <LuMenu size={24} />
               </button>
             )}
 
@@ -199,7 +181,7 @@ const Topbar = React.forwardRef<HTMLElement, TopbarProps>(
                 )}
                 aria-label={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
               >
-                <MenuIcon />
+                <LuMenu size={24} />
               </button>
             )}
 

@@ -1,10 +1,6 @@
 import type { Route } from "./+types/dashboard.settings";
-import { AuthGuard } from "~/components/auth/auth-guard";
-import { DashboardLayout } from "~/components/layout/dashboard-layout";
-import { ThemeToggle } from "~/components/ui/theme-toggle";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "~/components/ui/tabs";
 import { Card, CardHeader, CardContent } from "~/components/ui/card";
-import { defaultNavigationItems } from "~/lib/navigation";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -13,21 +9,16 @@ export function meta({}: Route.MetaArgs) {
   ];
 }
 
+export const handle = {
+  breadcrumbs: [
+    { label: "Dashboard", href: "/dashboard" },
+    { label: "Settings" },
+  ],
+};
+
 export default function Settings() {
   return (
-    <AuthGuard>
-      <DashboardLayout
-        navItems={defaultNavigationItems}
-        showBreadcrumbs={true}
-        breadcrumbs={[
-          { label: "Dashboard", href: "/dashboard" },
-          { label: "Settings" },
-        ]}
-        slots={{
-          headerRight: <ThemeToggle />,
-        }}
-      >
-      <div className="space-y-6">
+    <div className="space-y-6">
         {/* Page header */}
         <div>
           <h1 className="text-3xl font-bold tracking-tight">Settings</h1>
@@ -172,7 +163,5 @@ export default function Settings() {
           </TabsContent>
         </Tabs>
       </div>
-    </DashboardLayout>
-    </AuthGuard>
   );
 }

@@ -34,7 +34,7 @@ interface UserAvatarProps {
  * @param size - Avatar size in pixels (default: 40)
  * @param className - Additional CSS classes
  */
-export function UserAvatar({ user, size = 40, className }: UserAvatarProps) {
+export function UserAvatar({ user, size = 32, className }: UserAvatarProps) {
   const [imageError, setImageError] = useState(false);
   
   // Ensure user has valid data, provide defaults if needed
@@ -61,7 +61,7 @@ export function UserAvatar({ user, size = 40, className }: UserAvatarProps) {
       src={finalAvatarUrl}
       alt={altText}
       className={cls(
-        'rounded-full object-cover',
+        'rounded-full object-cover shrink',
         className
       )}
       style={{ width: size, height: size }}
@@ -118,10 +118,10 @@ export function UserInfo({ user, collapsed, className }: UserInfoProps) {
       )}
     >
       <div className="min-w-0 flex-1">
-        <p className="truncate text-sm font-medium text-foreground">
+        <p className="text-left truncate text-sm font-medium text-foreground">
           {displayName}
         </p>
-        <p className="truncate text-xs text-muted-foreground">
+        <p className="text-left truncate text-xs text-muted-foreground">
           {displayEmail}
         </p>
       </div>
@@ -170,7 +170,7 @@ export function UserMenu({ isOpen, anchorEl, onClose, onLogout }: UserMenuProps)
     <div
       role="menu"
       className={cls(
-        'absolute z-50 min-w-[200px] rounded-lg border border-border bg-popover p-1 shadow-lg',
+        'absolute z-50 min-w-[200px] rounded-lg border border-border bg-background p-1 shadow-lg',
         'animate-in fade-in-0 zoom-in-95'
       )}
       style={{
@@ -183,7 +183,7 @@ export function UserMenu({ isOpen, anchorEl, onClose, onLogout }: UserMenuProps)
         onClick={handleLogoutClick}
         className={cls(
           'flex w-full items-center gap-2 rounded-md px-3 py-2 text-sm',
-          'text-foreground transition-colors',
+          'text-red-500 transition-colors',
           'hover:bg-accent hover:text-accent-foreground',
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
         )}
@@ -321,7 +321,7 @@ export function SidebarUserProfile({ className }: SidebarUserProfileProps) {
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2'
         )}
       >
-        <UserAvatar user={safeUser} size={40} />
+        <UserAvatar user={safeUser} size={sidebarCollapsed ? 24 : 40} />
         <UserInfo user={safeUser} collapsed={sidebarCollapsed} />
       </button>
 

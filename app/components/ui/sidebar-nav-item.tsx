@@ -31,6 +31,7 @@ const SidebarNavItem = React.forwardRef<HTMLAnchorElement, SidebarNavItemProps>(
         }
         title={collapsed ? label : undefined}
         {...props}
+        end
       >
         {Icon && <Icon className="h-5 w-5 shrink-0" />}
         {!collapsed && (

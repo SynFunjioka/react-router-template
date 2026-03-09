@@ -202,7 +202,11 @@ const Sidebar = React.forwardRef<HTMLDivElement, SidebarProps>(
         {...props}
       >
         {/* Header */}
-        <div className="p-4 border-b flex items-center justify-center">
+        <div className={cls(
+          "p-4 border-b flex items-end",
+          collapsed ? 'justify-center' : 'gap-2'
+        )}>
+          <LuBuilding size={32} className="text-primary" />
           <motion.div
             initial={false}
             animate={{
@@ -216,14 +220,9 @@ const Sidebar = React.forwardRef<HTMLDivElement, SidebarProps>(
             className="overflow-hidden"
           >
             <h1 className="text-primary font-bold flex items-end gap-2 whitespace-nowrap">
-              <LuBuilding size={32} />
               Sistema name
             </h1>
           </motion.div>
-          
-          {collapsed && (
-            <LuBuilding size={32} className="text-primary" />
-          )}
         </div>
         {/* Navigation content */}
         <div className="flex-1 overflow-y-auto overflow-x-hidden p-4">
